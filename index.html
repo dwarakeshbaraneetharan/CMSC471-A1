@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U.S. Weather Patterns in 2017</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="page-wrapper">
+        <header>
+            <h1>Exploring U.S. Weather Patterns in 2017</h1>
+            <p class="subtitle">An interactive visualization of temperature, precipitation, and wind across American states</p>
+        </header>
+
+        <section class="intro-card">
+            <p>
+                This visualization explores daily weather measurements from NOAA's Global Historical Climatology Network,
+                aggregated to monthly state averages. <strong>Hover</strong> over the heatmap to compare states.
+                <strong>Click</strong> a state row to see its full temperature profile below. Use the
+                <strong>brush</strong> on the line chart to highlight specific months in the overview.
+            </p>
+        </section>
+
+        <div class="controls-bar">
+            <div class="control-group">
+                <label for="metricSelect">Color by:</label>
+                <select id="metricSelect" class="form-select form-select-sm"></select>
+            </div>
+            <div class="control-group">
+                <label for="sortSelect">Sort states:</label>
+                <select id="sortSelect" class="form-select form-select-sm">
+                    <option value="temp">By avg temperature</option>
+                    <option value="alpha">Alphabetically</option>
+                    <option value="lat">By latitude (N to S)</option>
+                </select>
+            </div>
+            <button id="resetBtn" class="btn btn-outline-secondary btn-sm">Reset selection</button>
+        </div>
+
+        <div class="chart-card">
+            <div id="heatmap"></div>
+        </div>
+
+        <p class="chart-hint">Click a state row to see its detailed temperature profile below</p>
+
+        <div class="chart-card">
+            <div id="detail"></div>
+        </div>
+
+        <div id="tooltip"></div>
+
+        <!-- ==================== WRITE-UP ==================== -->
+        <section class="writeup">
+            <h2>About the Dataset</h2>
+            <p>
+                This visualization uses the <strong>Daily Weather in the U.S., 2017</strong> dataset from
+                NOAA's Daily Global Historical Climatology Network. The original dataset contains over 416,000
+                daily weather observations from stations across the United States, including temperature
+                (min, max, average), precipitation, snowfall, snow depth, and wind speed. For this
+                visualization the data was aggregated to monthly averages by state, yielding roughly 580
+                data points spanning 54 states and territories over 12 months.
+            </p>
+
+            <h2>Design Rationale</h2>
+            <h3>Visual Encodings</h3>
+            <p>
+                The <strong>heatmap</strong> was chosen as the primary overview because it efficiently
+                reveals patterns across two dimensions - geographic (state) and temporal (month) -
+                simultaneously. Each cell's color encodes the selected weather metric, letting users
+                spot regional and seasonal trends at a glance. For temperature metrics a diverging
+                red-yellow-blue scheme (red = hot, blue = cold) provides an intuitive mapping.
+                For precipitation and snow, sequential blue/purple scales communicate intensity.
+            </p>
+            <p>
+                The <strong>line chart</strong> serves as a detail view, showing a selected state's full
+                temperature envelope: the min/max range as a shaded area and the daily average as a
+                solid line. This representation excels at revealing temporal trends and daily temperature
+                spread across seasons.
+            </p>
+
+            <h3>Interaction Techniques</h3>
+            <ul>
+                <li><strong>Brushing &amp; Linking (Category I)</strong> - Clicking a state in the heatmap
+                    updates the line chart (overview to detail). Brushing a time range on the line chart
+                    highlights corresponding columns in the heatmap (detail to overview), creating a
+                    bidirectional link.</li>
+                <li><strong>Dynamic Filters (Category I)</strong> - The metric dropdown re-colors the
+                    heatmap, and the sort dropdown reorders states by temperature, latitude, or
+                    alphabet.</li>
+                <li><strong>Details-on-Demand (Category II)</strong> - Tooltips on both charts show exact
+                    values on hover.</li>
+                <li><strong>Highlighting (Category II)</strong> - Row highlighting on the heatmap
+                    emphasizes the state under the cursor; clicking dims all other states. On the line
+                    chart, hovered dots enlarge with a contrasting stroke.</li>
+                <li><strong>Annotation (Category II)</strong> - The line chart automatically labels the
+                    warmest and coldest months for the selected state, drawing attention to extremes.</li>
+            </ul>
+
+            <h3>Alternatives Considered</h3>
+            <p>
+                A choropleth map was considered but rejected because the heatmap reveals temporal patterns
+                (month-by-month variation) that a single map frame cannot show simultaneously. A scatter
+                plot (temperature vs. precipitation) was also prototyped but lost the temporal dimension.
+                The heatmap + line chart combination provides both a compact overview and rich detail,
+                supporting Shneiderman's Visual Information-Seeking Mantra: <em>overview first, zoom and
+                filter, then details on demand</em>.
+            </p>
+
+            <h2>Data Sources</h2>
+            <ul>
+                <li>NOAA Daily Global Historical Climatology Network -
+                    <a href="https://www.ncdc.noaa.gov/ghcnd-data-access" target="_blank">GHCN-Daily</a></li>
+                <li>Dataset provided by CMSC471 course staff (Spring 2026)</li>
+                <li><a href="https://d3js.org/" target="_blank">D3.js v7</a> visualization library</li>
+            </ul>
+
+            <h2>Development Process</h2>
+            <p>
+                This project was completed solo. Development took approximately 8-10 people-hours,
+                distributed roughly as follows:
+            </p>
+            <ul>
+                <li>Data exploration &amp; preprocessing - ~1 hour</li>
+                <li>Heatmap implementation - ~2 hours</li>
+                <li>Line chart &amp; brushing - ~2 hours</li>
+                <li>Interactions, tooltips, and polish - ~2 hours</li>
+                <li>Write-up &amp; testing - ~1-2 hours</li>
+            </ul>
+            <p>
+                The most time-consuming aspect was coordinating the brushing &amp; linking between the
+                two views so that selections in one chart are immediately reflected in the other.
+                Fine-tuning color scales across different metrics (temperature vs. precipitation vs.
+                snow) also required iteration.
+            </p>
+
+            <h2>AI Usage</h2>
+            <p>
+                I used Google Gemini occasionally during development, mostly to look up D3 syntax
+                I wasn't sure about (e.g., how to set up <code>d3.brushX</code> and
+                <code>d3.scaleSequential</code> with custom interpolators). It was helpful as a
+                quick reference, similar to searching Stack Overflow. I also used it to help
+                debug a couple of tricky CSS positioning issues with the tooltip.
+            </p>
+            <p>
+                All of the design decisions, including the choice to pair a heatmap with a
+                line chart, the color schemes, the interaction flow, and the data story, were
+                my own. I wrote and structured the code myself, drawing on what we learned in
+                Labs 1-5. The data preprocessing script and the overall project architecture
+                were done independently.
+            </p>
+        </section>
+    </div>
+
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
